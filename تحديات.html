@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sugar Heroes</title>
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#eef6fb;
+    min-height:100vh;
+    color:#334155;
+}
+.app{
+    width:100%;
+    min-height:100vh;
+    background:linear-gradient(180deg,#fffdf8 0%,#f8fcff 100%);
+    position:relative;
+    overflow:hidden;
+    padding:25px 40px 60px;
+}
+/* خلفية */
+:root{
+  --ink:#3f5fb0; --muted:#6b7fb5; --blue:#2f95f5; --purple:#8b63e6; --pink:#ff6b8f; --gold:#ffc83d;
+  --bg-img:url('info-bg.jpeg');
+}
+/* =========================
+   اختيار الشخصية
+========================= */
+.gender-select{
+    position:fixed;
+    inset:0;
+    background:rgba(48,65,78,.38);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    z-index:999;
+
+    backdrop-filter:blur(7px);
+}
+.gender-card{
+    width:min(90%,600px);
+
+    background:white;
+
+    padding:38px;
+
+    border-radius:35px;
+
+    text-align:center;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.17);
+}
+
+.gender-card h2{
+
+    color:#31566f;
+
+    font-size:30px;
+
+    margin-bottom:8px;
+}
+
+.gender-card > p{
+
+    color:#8a99a8;
+
+    font-size:15px;
+}
+
+.gender-options{
+
+    display:flex;
+
+    gap:22px;
+
+    justify-content:center;
+
+    margin-top:30px;
+}
+
+.gender-option{
+
+    width:220px;
+
+    border:none;
+
+    padding:20px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.gender-option:hover{
+
+    transform:translateY(-7px) scale(1.03);
+}
+
+.girl-option{
+
+    background:
+    linear-gradient(
+        145deg,
+        #ffeaf4,
+        #fff9fc
+    );
+}
+
+.boy-option{
+
+    background:
+    linear-gradient(
+        145deg,
+        #e5f5ff,
+        #f8fdff
+    );
+}
+
+.gender-character{
+
+    width:170px;
+
+    height:170px;
+
+    object-fit:contain;
+
+    display:block;
+
+    margin:auto;
+}
+
+.gender-option strong{
+
+    display:block;
+
+    margin-top:10px;
+
+    font-size:18px;
+
+    color:#36566f;
+}
+
+.gender-option small{
+
+    display:block;
+
+    margin-top:5px;
+
+    color:#8a99a8;
+
+    font-size:13px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    position:relative;
+
+    z-index:2;
+
+    padding:10px 0 20px;
+}
+
+.top-bar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.logo h1{
+
+    font-size:32px;
+
+    color:#36566f;
+}
+
+.logo p{
+
+    font-size:15px;
+
+    color:#8a99a8;
+
+    margin-top:5px;
+}
+
+.streak{
+
+    background:#fff0dc;
+
+    color:#e39034;
+
+    padding:12px 18px;
+
+    border-radius:20px;
+
+    font-size:15px;
+
+    font-weight:bold;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:1200px;
+
+    margin:0 auto 30px;
+
+    border-radius:35px;
+
+    padding:32px;
+
+    background:
+    linear-gradient(
+        145deg,
+        #dff4ff,
+        #fff5fa
+    );
+
+    box-shadow:
+    0 12px 35px rgba(74,130,160,.12);
+
+    overflow:hidden;
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:230px;
+
+    height:230px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.25;
+
+    top:-100px;
+
+    left:-60px;
+}
+
+.hero-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:35px;
+
+    position:relative;
+
+    z-index:2;
+}
+
+
+/* الشخصية */
+
+.avatar-wrap{
+
+    width:180px;
+
+    height:180px;
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+}
+
+.avatar-ring{
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:
+    conic-gradient(
+        #49a9ee 0deg,
+        #7acff6 250deg,
+        rgba(255,255,255,.7) 250deg
+    );
+}
+
+.avatar-inner{
+
+    width:155px;
+
+    height:155px;
+
+    background:white;
+
+    border-radius:50%;
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 7px 18px rgba(0,0,0,.08);
+}
+
+.main-character{
+
+    width:145px;
+
+    height:145px;
+
+    object-fit:contain;
+}
+
+.level-badge{
+
+    position:absolute;
+
+    bottom:-2px;
+
+    background:#ffca5d;
+
+    color:#74540d;
+
+    padding:7px 13px;
+
+    border-radius:15px;
+
+    font-size:12px;
+
+    font-weight:bold;
+}
+
+.hero-text{
+
+    flex:1;
+}
+
+.hero-text h2{
+
+    font-size:29px;
+
+    color:#31566f;
+}
+
+.hero-text p{
+
+    font-size:16px;
+
+    color:#73899a;
+
+    margin-top:8px;
+
+    line-height:1.8;
+}
+
+.hero-points{
+
+    display:inline-block;
+
+    margin-top:15px;
+
+    padding:10px 16px;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#d79727;
+
+    font-size:16px;
+
+    font-weight:bold;
+}
+
+.change-hero-btn{
+
+    margin-top:12px;
+
+    border:none;
+
+    background:white;
+
+    color:#4b9bd2;
+
+    padding:9px 14px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+}
+
+
+/* XP */
+
+.xp-area{
+
+    position:relative;
+
+    z-index:2;
+
+    margin-top:30px;
+}
+
+.xp-text{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    color:#64798a;
+
+    margin-bottom:9px;
+}
+
+.xp-bar{
+
+    height:14px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.9);
+
+    overflow:hidden;
+}
+
+.xp-fill{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #49a9ee,
+        #8bd8f7
+    );
+
+    transition:.5s;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:1200px;
+
+    margin:auto;
+}
+
+.section-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+.section-row h2{
+
+    font-size:24px;
+}
+
+.section-row span{
+
+    font-size:14px;
+
+    color:#91a0ad;
+}
+
+
+/* =========================
+   MISSIONS
+========================= */
+
+.mission{
+
+    background:white;
+
+    border-radius:27px;
+
+    padding:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:18px;
+
+    box-shadow:
+    0 7px 22px rgba(90,120,145,.09);
+
+    transition:.3s;
+}
+
+.mission:hover{
+
+    transform:translateY(-3px);
+}
+
+.mission-icon{
+
+    width:82px;
+
+    height:82px;
+
+    border-radius:23px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+    flex-shrink:0;
+}
+
+.blue{
+
+    background:#eaf7ff;
+}
+
+.green{
+
+    background:#eaf8ef;
+}
+
+.pink{
+
+    background:#fff0f5;
+}
+
+.mission-content{
+
+    flex:1;
+}
+
+.mission-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.mission-title h3{
+
+    font-size:20px;
+}
+
+.tag{
+
+    font-size:11px;
+
+    border-radius:10px;
+
+    padding:5px 8px;
+
+    background:#f1f6f9;
+
+    color:#77909f;
+}
+
+.mission p{
+
+    margin-top:7px;
+
+    font-size:15px;
+
+    color:#8997a5;
+}
+
+.reward{
+
+    display:block;
+
+    margin-top:8px;
+
+    color:#e0a22e;
+
+    font-size:14px;
+
+    font-weight:bold;
+}
+
+.mission-btn{
+
+    border:none;
+
+    min-width:85px;
+
+    padding:13px 17px;
+
+    border-radius:16px;
+
+    background:#49a9ee;
+
+    color:white;
+
+    font-size:14px;
+
+    cursor:pointer;
+}
+
+.completed{
+
+    opacity:.7;
+}
+
+.completed .mission-btn{
+
+    background:#85cba0;
+}
+
+
+/* =========================
+   DAILY PROGRESS
+========================= */
+
+.daily-progress{
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:20px;
+
+    margin:22px 0 32px;
+
+    box-shadow:
+    0 6px 20px rgba(80,110,140,.07);
+}
+
+.daily-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:15px;
+
+    font-weight:bold;
+}
+
+.daily-bar{
+
+    background:#edf2f5;
+
+    height:13px;
+
+    border-radius:15px;
+
+    margin-top:12px;
+
+    overflow:hidden;
+}
+
+.daily-fill{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:15px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ff8eaa,
+        #ffbf73
+    );
+
+    transition:.5s;
+}
+
+
+/* =========================
+   HERO ROAD
+========================= */
+
+.road-card{
+
+    background:white;
+
+    border-radius:30px;
+
+    padding:30px 25px;
+
+    box-shadow:
+    0 8px 25px rgba(80,110,140,.08);
+}
+
+.road-title{
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+.road-title h3{
+
+    font-size:22px;
+}
+
+.road-title p{
+
+    margin-top:7px;
+
+    font-size:14px;
+
+    color:#93a0aa;
+}
+
+.road{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    justify-content:space-between;
+
+    position:relative;
+}
+
+.line{
+
+    position:absolute;
+
+    height:9px;
+
+    border-radius:10px;
+
+    background:#e8edf0;
+
+    top:38px;
+
+    right:9%;
+
+    left:9%;
+
+    z-index:0;
+}
+
+.line-progress{
+
+    position:absolute;
+
+    height:9px;
+
+    border-radius:10px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #68c993,
+        #73c6ef
+    );
+
+    top:38px;
+
+    right:9%;
+
+    width:0%;
+
+    max-width:82%;
+
+    z-index:1;
+
+    transition:.5s;
+}
+
+.hero-character{
+
+    width:24%;
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:2;
+}
+
+.char-circle{
+
+    width:78px;
+
+    height:78px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#f0f3f5;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+    border:5px solid white;
+
+    box-shadow:
+    0 4px 13px rgba(60,80,90,.10);
+}
+
+.hero-character h4{
+
+    margin-top:10px;
+
+    font-size:13px;
+}
+
+.hero-character p{
+
+    margin-top:4px;
+
+    font-size:12px;
+
+    color:#d49a2d;
+}
+
+.hero-character.locked{
+
+    opacity:.35;
+
+    filter:grayscale(.7);
+}
+
+.hero-character.unlocked .char-circle{
+
+    background:#eaf8f0;
+
+    outline:2px solid #84d0a5;
+}
+
+
+/* =========================
+   POPUP
+========================= */
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(45,60,70,.35);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:500;
+}
+
+.popup-card{
+
+    width:330px;
+
+    border-radius:30px;
+
+    background:white;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:
+    0 15px 45px rgba(0,0,0,.15);
+}
+
+.popup-emoji{
+
+    font-size:75px;
+}
+
+.popup h2{
+
+    margin-top:10px;
+
+    color:#ff7180;
+}
+
+.popup p{
+
+    margin-top:10px;
+
+    color:#7b8994;
+
+    font-size:14px;
+}
+
+.popup button{
+
+    margin-top:20px;
+
+    border:none;
+
+    border-radius:16px;
+
+    padding:12px 28px;
+
+    color:white;
+
+    background:#49a9ee;
+
+    cursor:pointer;
+}
+
+
+/* جوال */
+
+@media(max-width:700px){
+
+    .app{
+
+        padding:20px 18px 40px;
+    }
+
+    .gender-options{
+
+        flex-direction:column;
+    }
+
+    .gender-option{
+
+        width:100%;
+    }
+
+    .hero-info{
+
+        flex-direction:column;
+
+        text-align:center;
+    }
+
+    .mission{
+
+        flex-wrap:wrap;
+    }
+
+    .mission-btn{
+
+        width:100%;
+    }
+
+}
+.home{
+  position:fixed;top:24px;left:24px;z-index:5;width:92px;height:92px;border-radius:50%;
+  background:#fff;border:0;display:grid;place-content:center;justify-items:center;gap:2px;
+  color:var(--blue);font:700 14px 'Tajawal';cursor:pointer;box-shadow:0 8px 24px #5b8fd433;text-decoration:none;
+}
+.home svg{width:34px;height:34px}
+
+</style>
+
+  <!-- طبقة تحسينات التصميم والحركة -->
+  <link rel="stylesheet" href="sugar-ui.css">
+  <script src="demo.js"></script>
+</head>
+
+
+<body data-page="tasks">
+  <a class="home" href="interface11.html" aria-label="الرئيسية">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  الرئيسية
+</a> 
+
+<!-- =========================
+     اختيار الشخصية
+========================= -->
+
+<div
+    class="gender-select"
+    id="genderSelect">
+
+    <div class="gender-card">
+
+        <h2>
+            اختر بطلك 🌟
+        </h2>
+
+        <p>
+            اختر الشخصية التي تمثلك في Sugar Heroes
+        </p>
+
+
+        <div class="gender-options">
+
+
+            <!-- بنت -->
+
+            <button
+                class="gender-option girl-option"
+                onclick="chooseGender('girl')">
+
+                <img
+                    src="girl.png"
+                    class="gender-character"
+                    alt="Sugar Hero Girl">
+
+                <strong>
+                    بطلة Sugar Heroes
+                </strong>
+
+                <small>
+                    بنت
+                </small>
+
+            </button>
+
+
+            <!-- ولد -->
+
+            <button
+                class="gender-option boy-option"
+                onclick="chooseGender('boy')">
+
+                <img
+                    src="boy.png"
+                    class="gender-character"
+                    alt="Sugar Hero Boy">
+
+                <strong>
+                    بطل Sugar Heroes
+                </strong>
+
+                <small>
+                    ولد
+                </small>
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <div class="top-bar">
+
+            <div class="logo">
+
+                <p>
+                    مهمتك اليوم تبدأ من هنا!
+                </p>
+
+            </div>
+
+
+            <div class="streak">
+
+                🔥 3 أيام متتالية
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Hero -->
+
+    <div class="hero">
+
+
+        <div class="hero-info">
+
+
+            <div class="avatar-wrap">
+
+
+                <div class="avatar-ring"></div>
+
+
+                <div class="avatar-inner">
+
+                    <img
+                        id="mainAvatar"
+                        class="main-character"
+                        src="girl.png"
+                        alt="Sugar Hero">
+
+                </div>
+
+
+                <div class="level-badge">
+
+                    LEVEL
+
+                    <span id="level">
+                        1
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="hero-text">
+
+
+                <h2 id="welcomeText">
+
+                    أهلاً يا بطلة! 👋
+
+                </h2>
+
+
+                <p>
+
+                    أكمل مهامك الصحية،
+                    اجمع النقاط وافتح شخصيات جديدة.
+
+                </p>
+
+
+                <div class="hero-points">
+
+                    ⭐
+
+                    <span id="points">
+                        0
+                    </span>
+
+                    نقطة
+
+                </div>
+
+
+                <br>
+
+
+                <button
+                    class="change-hero-btn"
+                    onclick="changeHero()">
+
+                    تغيير الشخصية
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- XP -->
+
+        <div class="xp-area">
+
+
+            <div class="xp-text">
+
+                <span>
+                    تقدم المستوى
+                </span>
+
+                <span id="xpText">
+                    0 / 100 XP
+                </span>
+
+            </div>
+
+
+            <div class="xp-bar">
+
+                <div
+                    class="xp-fill"
+                    id="xpFill">
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         المهام
+    ========================= -->
+
+    <div class="main">
+
+
+        <div class="section-row">
+
+            <h2>
+                مهام اليوم 🎯
+            </h2>
+
+            <span id="missionCount">
+                0 من 3
+            </span>
+
+        </div>
+
+
+
+        <!-- الماء -->
+
+        <div class="mission">
+
+
+            <div class="mission-icon blue">
+
+                💧
+
+            </div>
+
+
+            <div class="mission-content">
+
+
+                <div class="mission-title">
+
+                    <h3>
+                        مهمة الماء
+                    </h3>
+
+                    <span class="tag">
+                        سهلة
+                    </span>
+
+                </div>
+
+
+                <p>
+                    اشرب 6 أكواب ماء خلال يومك.
+                </p>
+
+
+                <span class="reward">
+
+                    +15 ⭐
+
+                </span>
+
+
+            </div>
+
+
+            <button
+                class="mission-btn"
+                onclick="completeMission(this,15)">
+
+                أنجزت
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- الحركة -->
+
+        <div class="mission">
+
+
+            <div class="mission-icon green">
+
+                🏃‍♀️
+
+            </div>
+
+
+            <div class="mission-content">
+
+
+                <div class="mission-title">
+
+                    <h3>
+                        مهمة الحركة
+                    </h3>
+
+                    <span class="tag">
+                        نشيطة
+                    </span>
+
+                </div>
+
+
+                <p>
+                    تحرك أو العب لمدة 20 دقيقة.
+                </p>
+
+
+                <span class="reward">
+
+                    +20 ⭐
+
+                </span>
+
+
+            </div>
+
+
+            <button
+                class="mission-btn"
+                onclick="completeMission(this,20)">
+
+                أنجزت
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- الغذاء -->
+
+        <div class="mission">
+
+
+            <div class="mission-icon pink">
+
+                🍎
+
+            </div>
+
+
+            <div class="mission-content">
+
+
+                <div class="mission-title">
+
+                    <h3>
+                        مهمة الاختيار الصحي
+                    </h3>
+
+                    <span class="tag">
+                        ذكية
+                    </span>
+
+                </div>
+
+
+                <p>
+                    اختر فاكهة أو خضار بدل الحلوى.
+                </p>
+
+
+                <span class="reward">
+
+                    +25 ⭐
+
+                </span>
+
+
+            </div>
+
+
+            <button
+                class="mission-btn"
+                onclick="completeMission(this,25)">
+
+                أنجزت
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- إنجاز اليوم -->
+
+        <div class="daily-progress">
+
+
+            <div class="daily-top">
+
+                <span>
+                    إنجاز اليوم 🌟
+                </span>
+
+                <span id="dailyText">
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="daily-bar">
+
+                <div
+                    class="daily-fill"
+                    id="dailyFill">
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             طريق الأبطال
+        ========================= -->
+
+
+        <div class="section-row">
+
+            <h2>
+                طريق الأبطال 🗺️
+            </h2>
+
+        </div>
+
+
+
+        <div class="road-card">
+
+
+            <div class="road-title">
+
+                <h3>
+                    افتح شخصيات جديدة
+                </h3>
+
+                <p>
+                    كلما جمعت نقاط أكثر،
+                    تحصل على بطل جديد!
+                </p>
+
+            </div>
+
+
+
+            <div class="road">
+
+
+                <div class="line"></div>
+
+
+                <div
+                    class="line-progress"
+                    id="roadProgress">
+                </div>
+
+
+
+                <div
+                    class="hero-character locked"
+                    data-points="50"
+                    data-character="🐰"
+                    data-name="Sugar Bunny">
+
+
+                    <div class="char-circle">
+
+                        🐰
+
+                    </div>
+
+
+                    <h4>
+                        Sugar Bunny
+                    </h4>
+
+
+                    <p>
+                        50 ⭐
+                    </p>
+
+
+                </div>
+
+
+
+                <div
+                    class="hero-character locked"
+                    data-points="100"
+                    data-character="🦊"
+                    data-name="Healthy Fox">
+
+
+                    <div class="char-circle">
+
+                        🦊
+
+                    </div>
+
+
+                    <h4>
+                        Healthy Fox
+                    </h4>
+
+
+                    <p>
+                        100 ⭐
+                    </p>
+
+
+                </div>
+
+
+
+                <div
+                    class="hero-character locked"
+                    data-points="150"
+                    data-character="🐼"
+                    data-name="Power Panda">
+
+
+                    <div class="char-circle">
+
+                        🐼
+
+                    </div>
+
+
+                    <h4>
+                        Power Panda
+                    </h4>
+
+
+                    <p>
+                        150 ⭐
+                    </p>
+
+
+                </div>
+
+
+
+                <div
+                    class="hero-character locked"
+                    data-points="250"
+                    data-character="🦸"
+                    data-name="Sugar Hero">
+
+
+                    <div
+                        class="char-circle"
+                        id="finalHero">
+
+                        🦸
+
+                    </div>
+
+
+                    <h4>
+                        Sugar Hero
+                    </h4>
+
+
+                    <p>
+                        250 ⭐
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     Popup
+========================= -->
+
+
+<div
+    class="popup"
+    id="popup">
+
+
+    <div class="popup-card">
+
+
+        <div
+            class="popup-emoji"
+            id="popupEmoji">
+
+            🐰
+
+        </div>
+
+
+        <h2>
+
+            شخصية جديدة! 🎉
+
+        </h2>
+
+
+        <p id="popupText">
+
+            لقد فتحت شخصية جديدة.
+
+        </p>
+
+
+        <button
+            onclick="closePopup()">
+
+            رائع!
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   البيانات
+========================= */
+
+
+let points =
+    Number(
+        localStorage.getItem("sugarPoints")
+    ) || 0;
+
+
+let completed = 0;
+
+
+let unlockedBefore =
+    JSON.parse(
+        localStorage.getItem("sugarUnlocked")
+    ) || [];
+
+
+let savedGender =
+    localStorage.getItem("sugarGender");
+
+
+
+/* =========================
+   تشغيل الصفحة
+========================= */
+
+
+document.getElementById("points")
+    .innerText = points;
+
+
+if(savedGender){
+
+    setGender(savedGender);
+
+}else{
+
+    document.getElementById("genderSelect")
+        .style.display = "flex";
+
+}
+
+
+updateLevel();
+
+updateCharacters(false);
+
+
+
+/* =========================
+   اختيار الشخصية
+========================= */
+
+
+function chooseGender(gender){
+
+
+    localStorage.setItem(
+        "sugarGender",
+        gender
+    );
+
+
+    savedGender = gender;
+
+
+    setGender(gender);
+
+}
+
+
+
+function setGender(gender){
+
+
+    const avatar =
+        document.getElementById("mainAvatar");
+
+
+    const welcome =
+        document.getElementById("welcomeText");
+
+
+    const finalHero =
+        document.getElementById("finalHero");
+
+
+
+    if(gender === "girl"){
+
+
+        avatar.src =
+            "girl.png";
+
+
+        welcome.innerText =
+            "أهلاً يا بطلة! 👋";
+
+
+        finalHero.innerText =
+            "🦸‍♀️";
+
+
+    }else{
+
+
+        avatar.src =
+            "boy.png";
+
+
+        welcome.innerText =
+            "أهلاً يا بطل! 👋";
+
+
+        finalHero.innerText =
+            "🦸‍♂️";
+
+    }
+
+
+
+    document.getElementById("genderSelect")
+        .style.display = "none";
+
+}
+
+
+
+/* تغيير الشخصية */
+
+
+function changeHero(){
+
+
+    document.getElementById("genderSelect")
+        .style.display = "flex";
+
+}
+
+
+
+/* =========================
+   إكمال المهمة
+========================= */
+
+
+function completeMission(button,reward){
+
+
+    if(
+        button.classList.contains("done")
+    ){
+
+        return;
+
+    }
+
+
+    button.classList.add("done");
+
+
+    button.innerText =
+        "✓ تم";
+
+
+    const mission =
+        button.closest(".mission");
+
+
+    mission.classList.add(
+        "completed"
+    );
+
+
+    completed++;
+
+
+    points += reward;
+
+
+
+    localStorage.setItem(
+        "sugarPoints",
+        points
+    );
+
+
+
+    document.getElementById("points")
+        .innerText =
+        points;
+
+
+
+    document.getElementById("missionCount")
+        .innerText =
+        completed + " من 3";
+
+
+
+    const dailyPercentage =
+        Math.round(
+            (completed / 3) * 100
+        );
+
+
+
+    document.getElementById("dailyFill")
+        .style.width =
+        dailyPercentage + "%";
+
+
+
+    document.getElementById("dailyText")
+        .innerText =
+        dailyPercentage + "%";
+
+
+
+    updateLevel();
+
+
+    updateCharacters(true);
+
+}
+
+
+
+/* =========================
+   Level
+========================= */
+
+
+function updateLevel(){
+
+
+    const level =
+        Math.floor(points / 100) + 1;
+
+
+    const xp =
+        points % 100;
+
+
+
+    document.getElementById("level")
+        .innerText =
+        level;
+
+
+
+    document.getElementById("xpText")
+        .innerText =
+        xp + " / 100 XP";
+
+
+
+    document.getElementById("xpFill")
+        .style.width =
+        xp + "%";
+
+}
+
+
+
+/* =========================
+   فتح الشخصيات
+========================= */
+
+
+function updateCharacters(showPopup){
+
+
+    const characters =
+        document.querySelectorAll(
+            ".hero-character"
+        );
+
+
+
+    characters.forEach(
+        character => {
+
+
+            const needed =
+                Number(
+                    character.dataset.points
+                );
+
+
+
+            if(points >= needed){
+
+
+                character.classList
+                    .remove("locked");
+
+
+                character.classList
+                    .add("unlocked");
+
+
+
+                const name =
+                    character.dataset.name;
+
+
+
+                if(
+                    !unlockedBefore.includes(name)
+                ){
+
+
+                    unlockedBefore.push(name);
+
+
+
+                    localStorage.setItem(
+                        "sugarUnlocked",
+                        JSON.stringify(
+                            unlockedBefore
+                        )
+                    );
+
+
+
+                    if(showPopup){
+
+
+                        let emoji =
+                            character.dataset.character;
+
+
+
+                        if(
+                            name === "Sugar Hero"
+                        ){
+
+
+                            emoji =
+                                savedGender === "girl"
+                                ? "🦸‍♀️"
+                                : "🦸‍♂️";
+
+                        }
+
+
+
+                        showUnlockPopup(
+                            emoji,
+                            name
+                        );
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    updateRoad();
+
+}
+
+
+
+/* =========================
+   طريق الأبطال
+========================= */
+
+
+function updateRoad(){
+
+
+    let percent =
+        (points / 250) * 82;
+
+
+
+    if(percent > 82){
+
+        percent = 82;
+
+    }
+
+
+
+    document.getElementById(
+        "roadProgress"
+    ).style.width =
+        percent + "%";
+
+}
+
+
+
+/* =========================
+   Popup
+========================= */
+
+
+function showUnlockPopup(
+    emoji,
+    name
+){
+
+
+    document.getElementById(
+        "popupEmoji"
+    ).innerText =
+        emoji;
+
+
+
+    document.getElementById(
+        "popupText"
+    ).innerText =
+        "أحسنت! فتحت شخصية "
+        + name +
+        " الجديدة ⭐";
+
+
+
+    document.getElementById(
+        "popup"
+    ).style.display =
+        "flex";
+
+}
+
+
+
+function closePopup(){
+
+
+    document.getElementById(
+        "popup"
+    ).style.display =
+        "none";
+
+}
+
+
+</script>
+
+
+<!-- طبقة التفاعل والحركات -->
+<script src="sugar-ui.js" defer></script>
+<script src="sugar-db.js" defer></script>
+</body>
+
+</html>

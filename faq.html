@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأسئلة الشائعة - أبطال السكر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Tahoma, Arial, sans-serif;background-image:url("info-bg.jpeg");background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;min-height:100vh;color:#175b9e;}
+.container{width:90%;max-width:650px;margin:auto;padding:45px 0 80px;}
+.card{background:rgba(255,255,255,.94);padding:20px;border-radius:25px;box-shadow:0 12px 35px rgba(51,112,170,.15);margin-top:20px;}
+.title{text-align:center;font-size:28px;color:#1768ad;margin-bottom:5px;}
+.subtitle{text-align:center;color:#7187a2;font-size:14px;margin-bottom:20px;}
+.faq-item{background:white;border:1px solid #dfedf9;border-radius:17px;margin-bottom:11px;overflow:hidden;box-shadow:0 3px 10px rgba(51,100,150,.06);}
+.faq-question{width:100%;border:none;background:transparent;padding:15px 17px;display:flex;align-items:center;gap:12px;text-align:right;font-family:inherit;font-size:15px;font-weight:bold;color:#175b9e;cursor:pointer;}
+.icon{width:38px;height:38px;min-width:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px;}
+.yellow{background:#fff2cb;}
+.pink{background:#ffe1eb;}
+.blue{background:#def3ff;}
+.purple{background:#eee3ff;}
+.green{background:#dcf7ee;}
+.arrow{margin-right:auto;width:30px;height:30px;min-width:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ddecff;transition:.3s;}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease;color:#607792;line-height:1.8;font-size:14px;}
+.faq-answer p{margin:0 15px 15px;padding:12px 15px;background:#f1f8ff;border-radius:12px;}
+.faq-item.open .faq-answer{max-height:250px;}
+.faq-item.open .arrow{transform:rotate(180deg);}
+.home{position:fixed;top:24px;left:24px;z-index:5;width:80px;height:80px;border-radius:50%;background:#fff;border:0;display:grid;place-content:center;justify-items:center;gap:2px;color:var(--blue);font:700 13px 'Tajawal';cursor:pointer;box-shadow:0 8px 24px #5b8fd433;text-decoration:none;}
+.home svg{width:28px;height:28px}
+@media(max-width:650px){
+    .container{width:95%;padding-top:70px;}
+    .home{top:15px;left:15px;width:65px;height:65px;font-size:11px;}
+    .card{padding:15px 10px;}
+    .title{font-size:22px;}
+    .faq-question{font-size:13px;padding:10px;}
+}
+</style>
+  <!-- طبقة تحسينات التصميم والحركة -->
+  <link rel="stylesheet" href="sugar-ui.css">
+  <script src="demo.js"></script>
+</head>
+<body data-page="faq">
+
+<a class="home" href="interface11.html" aria-label="الرئيسية">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  الرئيسية
+</a> 
+
+<div class="container">
+<section class="tab-content active">
+<div class="card">
+<h1 class="title">الأسئلة الشائعة</h1>
+<p class="subtitle">إجابات لأكثر الأسئلة شيوعًا حول تطبيق أبطال السكر</p>
+
+<div class="faq-item open">
+<button class="faq-question"><span class="icon yellow">💡</span> ما هو تطبيق أبطال السكر؟ <span class="arrow">▼</span></button>
+<div class="faq-answer"><p>تطبيق توعوي يساعد الأطفال على اكتساب عادات صحية بطريقة ممتعة وتفاعلية.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question"><span class="icon pink">👥</span> لمن صُمم تطبيق أبطال السكر؟ <span class="arrow">▼</span></button>
+<div class="faq-answer"><p>للأطفال وأولياء أمورهم بهدف تعزيز العادات الصحية والوقاية من السكري من النوع الثاني.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question"><span class="icon pink">🎁</span> كيف يعمل نظام النقاط والمكافآت؟ <span class="arrow">▼</span></button>
+<div class="faq-answer"><p>يجمع الطفل نقاطًا عند إكمال التحديات والمهام الصحية اليومية.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question"><span class="icon blue">🏃</span> ما نوع التحديات الموجودة؟ <span class="arrow">▼</span></button>
+<div class="faq-answer"><p>تحديات مرتبطة بالنشاط البدني، شرب الماء، التغذية الصحية والعادات اليومية.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question"><span class="icon purple">📊</span> هل يستطيع ولي الأمر متابعة الطفل؟ <span class="arrow">▼</span></button>
+<div class="faq-answer"><p>نعم، يمكنه متابعة تقدم الطفل وإنجازاته وعاداته من خلال حساب ولي الأمر.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question"><span class="icon green">🛡️</span> هل التطبيق مخصص للأطفال المصابين بالسكري؟ <span class="arrow">▼</span></button>
+<div class="faq-answer"><p>التطبيق يركز بشكل أساسي على التوعية وتعزيز العادات الصحية والوقاية من السكري من النوع الثاني، وليس بديلًا عن المتابعة الطبية.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question"><span class="icon purple">🩺</span> هل يقدم التطبيق تشخيصًا أو علاجًا طبيًا؟ <span class="arrow">▼</span></button>
+<div class="faq-answer"><p>لا، التطبيق توعوي ولا يقدم تشخيصًا أو علاجًا، ويجب الرجوع للطبيب عند الحاجة.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question"><span class="icon pink">🔒</span> هل بيانات الطفل محفوظة وآمنة؟ <span class="arrow">▼</span></button>
+<div class="faq-answer"><p>يتم التعامل مع بيانات المستخدم وفق ضوابط الخصوصية والأمان المعتمدة في التطبيق.</p></div>
+</div>
+</div>
+</section>
+</div>
+
+<script>
+const faqItems = document.querySelectorAll(".faq-item");
+faqItems.forEach(function(item){
+    const question = item.querySelector(".faq-question");
+    question.addEventListener("click",function(){
+        const isOpen = item.classList.contains("open");
+        faqItems.forEach(function(other){other.classList.remove("open");});
+        if(!isOpen){item.classList.add("open");}
+    });
+});
+</script>
+<!-- طبقة التفاعل والحركات -->
+<script src="sugar-ui.js" defer></script>
+</body>
+</html>

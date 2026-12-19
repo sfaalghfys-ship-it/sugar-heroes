@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطل السكر</title>
+  <meta name="claude:search" content="موقع أبطال السكر: موقع توعوي تفاعلي للأطفال عن السكري بأسلوب لعبة. فيه دخول للطفل وولي الأمر، حاسبة كربوهيدرات، قصص، تصنيفات الأطعمة، تحديات ومكافآت، وصفحة متابعة للأم. Sugar Heroes, diabetes awareness website for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#1E88E5; --paper:#FAF9FF; --ink:#221D3B;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%; margin:0;}
+  body{
+    background:var(--paper); color:var(--ink); font-family:'Tajawal',sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+
+  .splash{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    opacity:0; transform:scale(0.85);
+    animation:appear 0.9s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @keyframes appear{
+    to{opacity:1; transform:scale(1);}
+  }
+
+  .logo{
+    width:180px; height:auto; display:block;
+    animation:pulse 1.8s ease-in-out infinite 0.9s;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.04);}
+  }
+
+  .tagline{
+    margin-top:18px; font-size:0.95rem; opacity:0; color:var(--blue-deep); font-weight:700;
+    animation:fadeIn 0.6s ease forwards 0.6s;
+  }
+  @keyframes fadeIn{ to{opacity:0.85;} }
+
+  .loader{
+    margin-top:28px; width:120px; height:4px; border-radius:999px;
+    background:rgba(30,136,229,0.15); overflow:hidden; opacity:0;
+    animation:fadeIn 0.4s ease forwards 0.9s;
+  }
+  .loader-bar{
+    height:100%; width:0%; border-radius:999px; background:var(--blue-deep);
+    animation:load 1.4s ease forwards 1s;
+  }
+  @keyframes load{ to{width:100%;} }
+
+  @media (prefers-reduced-motion: reduce){
+    .splash, .logo, .tagline, .loader, .loader-bar{animation:none; opacity:1; transform:none; width:100%;}
+  }
+</style>
+  <!-- طبقة تحسينات التصميم والحركة -->
+  <link rel="stylesheet" href="sugar-ui.css">
+  <script src="demo.js"></script>
+</head>
+<body data-page="splash">
+  <div class="splash">
+    <div class="logo-stage">
+      <img class="logo" src="logo.png" alt="بطل السكر">
+      <div class="orbit" aria-hidden="true"><span>⭐</span><span>💧</span><span>🍎</span></div>
+    </div>
+    <p class="tagline">منصّة تعليمية تفاعلية لأبطال السكر الصغار</p>
+    <div class="loader"><div class="loader-bar"></div></div>
+  </div>
+
+  <script>
+    // بعد ما تخلص الحركة، ننتقل تلقائيًا لصفحة تسجيل الدخول
+    setTimeout(function(){
+      if (window.SH && SH.go) SH.go('login.html'); else window.location.href = 'login.html';
+    }, 2400);
+  </script>
+<!-- طبقة التفاعل والحركات -->
+<script src="sugar-ui.js" defer></script>
+</body>
+</html>

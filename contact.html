@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا - أبطال السكر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Tahoma, Arial, sans-serif;background-image:url("info-bg.jpeg");background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;min-height:100vh;color:#175b9e;}
+.container{width:92%;max-width:950px;margin:auto;padding:45px 0 80px;}
+.tabs{display:flex;max-width:720px;margin:0 auto 25px;padding:6px;background:rgba(255,255,255,.94);border-radius:25px;box-shadow:0 8px 25px rgba(54,123,180,.15);}
+.tab-btn{flex:1;border:none;background:transparent;padding:15px 8px;border-radius:19px;font-family:inherit;font-size:17px;font-weight:bold;color:#58728f;cursor:pointer;transition:.3s;text-decoration:none;text-align:center;display:block;}
+.tab-btn:hover{background:#edf7ff;}
+.tab-btn.active{background:#d9edff;color:#1267ae;}
+.card{background:rgba(255,255,255,.94);padding:32px;border-radius:30px;box-shadow:0 12px 35px rgba(51,112,170,.15);}
+.title{text-align:center;font-size:35px;color:#1768ad;margin-bottom:7px;}
+.subtitle{text-align:center;color:#7187a2;margin-bottom:28px;}
+.contact{max-width:620px;margin:auto;}
+.contact-item{display:flex;align-items:center;gap:16px;background:white;padding:18px;margin-bottom:15px;border-radius:18px;border:1px solid #e1edf8;box-shadow:0 4px 12px rgba(50,100,150,.07);}
+.contact-icon{width:52px;height:52px;min-width:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffe3ec;font-size:24px;}
+.contact h3{font-size:16px;color:#175b9e;}
+.contact a{color:#2889df;text-decoration:none;direction:ltr;display:inline-block;}
+.home{position:fixed;top:24px;left:24px;z-index:5;width:92px;height:92px;border-radius:50%;background:#fff;border:0;display:grid;place-content:center;justify-items:center;gap:2px;color:var(--blue);font:700 14px 'Tajawal';cursor:pointer;box-shadow:0 8px 24px #5b8fd433;text-decoration:none;}
+.home svg{width:34px;height:34px}
+@media(max-width:650px){
+    .container{width:95%;padding-top:80px;}
+    .home{top:15px;left:15px;width:70px;height:70px;font-size:11px;}
+    .tabs{padding:4px;}
+    .tab-btn{font-size:13px;padding:12px 3px;}
+    .card{padding:22px 11px;}
+    .title{font-size:27px;}
+}
+</style>
+  <!-- طبقة تحسينات التصميم والحركة -->
+  <link rel="stylesheet" href="sugar-ui.css">
+  <script src="demo.js"></script>
+</head>
+<body data-page="contact">
+
+<a class="home" href="interface11.html" aria-label="الرئيسية">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  الرئيسية
+</a> 
+
+<div class="container">
+<div class="tabs">
+<a href="faq.html" class="tab-btn">❓ الأسئلة الشائعة</a>
+<a href="info.html" class="tab-btn">👥 من نحن</a>
+<a href="contact.html" class="tab-btn active">✉️ تواصل معنا</a>
+</div>
+
+<section class="tab-content">
+<div class="card">
+<h1 class="title">تواصل معنا</h1>
+<p class="subtitle">يسعدنا تواصلكم معنا 💗</p>
+<div class="contact">
+<div class="contact-item">
+<div class="contact-icon">✉️</div>
+<div>
+<h3>البريد الإلكتروني</h3>
+<a href="mailto:sugarheroes.sa@gmail.com">sugarheroes.sa@gmail.com</a>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">📞</div>
+<div>
+<h3>رقم الهاتف</h3>
+<a href="tel:0555485308">0555485308</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- طبقة التفاعل والحركات -->
+<script src="sugar-ui.js" defer></script>
+</body>
+</html>

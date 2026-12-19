@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطل السكر - تسجيل الدخول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#1E88E5; --blue-mid:#64B5F6; --blue-light:#E3F2FD;
+    --ink:#221D3B; --paper:#FAF9FF; --panel:#FFFFFF; --line: rgba(34,26,61,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; min-height:100vh; color:var(--ink);
+       font-family:'Tajawal',sans-serif; display:flex; align-items:center; justify-content:center; padding:24px;
+       position:relative; overflow-x:hidden;}
+
+  .bg-img{
+    position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
+  }
+  .bg-overlay{
+    position:fixed; inset:0; background:rgba(250,249,255,0.72); z-index:-1;
+  }
+
+  .card{
+    position:relative; z-index:1; width:100%; max-width:380px;
+    background:var(--panel); border:1.5px solid var(--line); border-radius:22px;
+    padding:34px 30px; box-shadow:0 20px 45px rgba(30,136,229,0.18);
+    text-align:center;
+  }
+  .logo{width:150px; height:auto; margin:0 auto 14px; display:block;}
+  .tagline{font-size:0.95rem; opacity:0.75; margin:0 0 26px;}
+
+  .field{text-align:right; margin-bottom:16px;}
+  .field label{display:block; font-size:0.88rem; font-weight:700; margin-bottom:6px; color:var(--blue-deep);}
+  .field input{
+    width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line);
+    font-family:'Tajawal',sans-serif; font-size:0.95rem; background:var(--paper); color:var(--ink);
+    outline:none; transition:border-color .15s;
+  }
+  .field input:focus{border-color:var(--blue-deep);}
+
+  .btn{
+    width:100%; padding:13px; border-radius:999px; border:none; cursor:pointer;
+    font-family:'Tajawal',sans-serif; font-weight:800; font-size:0.98rem;
+    transition:transform .12s, box-shadow .12s;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--blue-deep); color:#fff; box-shadow:0 8px 20px rgba(30,136,229,0.35); margin-top:6px;}
+  .btn-primary:hover{box-shadow:0 10px 26px rgba(30,136,229,0.45);}
+  .btn-outline{background:transparent; color:var(--blue-deep); border:1.5px solid var(--blue-deep);}
+  .btn-outline:hover{background:var(--blue-light);}
+
+  .divider{display:flex; align-items:center; gap:10px; margin:20px 0; color:var(--ink); opacity:0.5; font-size:0.85rem;}
+  .divider::before, .divider::after{content:""; flex:1; height:1px; background:var(--line);}
+</style>
+  <!-- طبقة تحسينات التصميم والحركة -->
+  <link rel="stylesheet" href="sugar-ui.css">
+  <script src="demo.js"></script>
+</head>
+<body data-page="login">
+  <img class="bg-img" src="bg-clean.jpeg" alt="">
+  <div class="bg-overlay"></div>
+
+  <div class="card">
+    <img class="logo" src="logo.jpeg" alt="بطل السكر">
+    <p class="tagline">منصّة تعليمية تفاعلية لأبطال السكر الصغار</p>
+
+    <div class="sh-alert" id="formAlert" role="alert" hidden></div>
+    <form id="registerForm" action="loginpross.php" method="POST" novalidate>
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <input type="password" name="password" id="password" required autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary" type="submit">تسجيل الدخول</button>
+    </form>
+
+    <div class="divider"><span>أو</span></div>
+
+    <a class="btn btn-outline" id="registerBtn" href="register.html" style="display:block; text-decoration:none; box-sizing:border-box; text-align:center;">إنشاء حساب جديد</a>
+  </div>
+<!-- طبقة التفاعل والحركات -->
+<script src="sugar-ui.js" defer></script>
+<script src="sugar-db.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>من نحن - أبطال السكر</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Tahoma, Arial, sans-serif;
+
+    background-image:url("info-bg.jpeg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+    color:#175b9e;
+}
+
+/* الحاوية */
+
+.container{
+    width:92%;
+    max-width:950px;
+    margin:auto;
+    padding:45px 0 80px;
+}
+
+
+/* زر الرئيسية */
+
+.home{
+  position:fixed;top:24px;left:24px;z-index:5;width:92px;height:92px;border-radius:50%;
+  background:#fff;border:0;display:grid;place-content:center;justify-items:center;gap:2px;
+  color:var(--blue);font:700 14px 'Tajawal';cursor:pointer;box-shadow:0 8px 24px #5b8fd433;text-decoration:none;
+}
+.home svg{width:34px;height:34px}
+
+
+/* البطاقة */
+
+.card{
+    margin-top:100px ;
+    background:rgba(255,255,255,.94);
+
+    padding:32px;
+
+    border-radius:30px;
+
+    box-shadow:0 12px 35px rgba(51,112,170,.15);
+}
+
+.title{
+    text-align:center;
+    font-size:35px;
+    color:#1768ad;
+    margin-bottom:7px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#7187a2;
+    margin-bottom:28px;
+}
+
+
+/* =====================
+   من نحن
+===================== */
+
+.about{
+    max-width:720px;
+
+    margin:auto;
+
+    text-align:center;
+
+    line-height:2;
+
+    color:#55708e;
+}
+
+.about-heart{
+    width:85px;
+    height:85px;
+
+    margin:5px auto 20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#ffe4ed;
+
+    border-radius:50%;
+
+    font-size:40px;
+}
+
+.about p{
+    background:#f6fbff;
+
+    padding:18px;
+
+    border-radius:17px;
+
+    margin-bottom:14px;
+}
+
+
+/* =====================
+   الجوال
+===================== */
+
+@media(max-width:650px){
+
+    .container{
+        width:95%;
+        padding-top:80px;
+    }
+
+    .home{
+        top:15px;
+        left:15px;
+        width:70px;
+        height:70px;
+        font-size:11px;
+    }
+
+    .card{
+        padding:22px 11px;
+    }
+
+    .title{
+        font-size:27px;
+    }
+}
+
+</style>
+
+  <!-- طبقة تحسينات التصميم والحركة -->
+  <link rel="stylesheet" href="sugar-ui.css">
+  <script src="demo.js"></script>
+</head>
+
+
+<body data-page="about">
+
+
+<!-- زر الرجوع للرئيسية -->
+<a class="home" href="interface11.html" aria-label="الرئيسية">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  الرئيسية
+</a> 
+
+
+<div class="container">
+
+<!-- =====================
+     من نحن
+===================== -->
+
+<section class="tab-content active">
+
+<div class="card">
+
+<h1 class="title">
+من نحن
+</h1>
+
+<p class="subtitle">
+تعرفوا أكثر على أبطال السكر 💙
+</p>
+
+
+<div class="about">
+
+<div class="about-heart">
+💗
+</div>
+
+
+<p>
+أبطال السكر منصة توعوية تفاعلية تهدف إلى تعزيز العادات الصحية لدى الأطفال والمساهمة في الوقاية من السكري من النوع الثاني بأسلوب ممتع ومحفّز.
+</p>
+
+
+<p>
+نسعى إلى تحويل العادات اليومية الصحية إلى تجربة مليئة بالتحديات والنقاط والمكافآت، مع تمكين أولياء الأمور من متابعة تقدم أطفالهم ودعمهم نحو نمط حياة أكثر صحة.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+</div>
+
+<!-- طبقة التفاعل والحركات -->
+<script src="sugar-ui.js" defer></script>
+</body>
+
+</html>

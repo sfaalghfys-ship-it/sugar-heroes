@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>معًا نحو حياة أكثر صحة وسعادة</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      min-height: 100vh;
+      color: #2a5d9f;
+    }
+    body{background: linear-gradient(rgba(255,255,255,0.6),rgba(255,255,255,0.6)), url("bakground.jpeg") no-repeat center center fixed;
+background-size: cover;}
+
+    .nav {
+      background: rgba(255, 255, 255, 0.217);
+      border-radius: 40px;
+      margin: 16px auto;
+      max-width: 1000px;
+      padding: 8px 12px;
+      overflow-x: auto;
+    }
+    .tabs { display: flex; gap: 6px; justify-content: center; min-width: max-content; }
+
+    .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 28px;
+      background: transparent;
+      color: #2a5d9f;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab:hover { background: rgba(60, 140, 220, 0.12); }
+    .tab[aria-selected="true"] { background: #d5e8fa; }
+    .ic { width: 26px; height: 26px; }
+
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+    }
+    .hero h1 { font-size: clamp(24px, 4vw, 40px); }
+    .hero p  { margin-top: 12px; font-size: 18px; }
+    .logo-watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(80vw, 700px);
+    opacity: 0.10;
+    z-index: 0;
+    pointer-events: none;
+}
+.logo-watermark img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+/* إظهار محتوى الموقع فوق اللوقو */
+body > *:not(.logo-watermark) {
+    position: relative;
+    z-index: 1;
+}
+.page-head p{margin:0; font-size:0.98rem; color:var(--ink-soft);}
+/* هذا تبع ستايل  التواصل */
+.contact-footer-section {
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+
+    position: fixed !important;
+    bottom: 35px !important;
+    left: 0;
+    right: 0;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+
+    color: #175b9e;
+    font-size: 14px;
+    z-index: 1000;
+}
+.contact-link {
+  color: #1768ad;
+  font-weight: bold;
+  text-decoration: underline;
+  margin: 0 4px;
+}
+
+.contact-link:hover {
+  color: #0d4170;
+}
+
+  
+    /* ===== رسائل الأم في الصفحة الرئيسية ===== */
+    .mom-msgs{
+      width:100%;margin-top:16px;padding:14px 18px;border-radius:18px;
+      background:linear-gradient(90deg,rgba(255,228,236,.9),rgba(255,255,255,.8));
+      border:1.5px solid #ffd3e0;box-shadow:0 8px 20px rgba(224,79,125,.10);
+      font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;color:#2a4a78;text-align:right
+    }
+    .mom-msgs[hidden]{display:none}
+    .mom-msgs h3{font-size:16px;color:#c23a68;margin-bottom:8px}
+    .mom-msg{background:rgba(255,255,255,.85);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px;font-weight:600;line-height:1.8}
+    .mom-msg small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:#8a9bb3}
+    
+</style>
+  <!-- طبقة تحسينات التصميم والحركة -->
+  <link rel="stylesheet" href="sugar-ui.css">
+  <script src="demo.js"></script>
+</head>
+<body data-page="home">
+<div class="logo-watermark">
+    <img src="logo.png" alt="">
+</div>
+  <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="false" data-t="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>الرئيسية</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="tasks"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 01-8 0V4z"/><path d="M8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3"/><path d="M12 14v4M8 20h8"/></svg> تحديات</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="calc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>حاسبة</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="stories"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg>قصص</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="cats"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8c-3-2-7 0-7 5 0 4 3 7 5 7 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-3 5-7 0-5-4-7-7-5z"/><path d="M12 8c0-2 1-4 3-5"/></svg>تصنيفات</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="mom"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="11" r="2"/><path d="M15.5 20c0-2.2 1.2-4 3-4.5 1.3-.3 2.5.3 3 1.5"/></svg>صفحة الأم</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 14.2c.6-.2 1.3-.3 2-.3 2.2 0 4 1.8 4 4.5"/></svg>من نحن</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="faq"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.3"/><path d="M12 17h.01"/></svg>الأسئلة الشائعة</button>
+    </div>
+  </nav>
+
+  <!-- =========================
+       قسم الترحيب (وسط الصفحة الرئيسية)
+  ========================= -->
+  <main class="wl" aria-labelledby="wlTitle">
+    <section class="wl-hero">
+      <div class="wl-text">
+        <span class="wl-chip" id="wlGreet">أهلاً بك يا بطل 👋</span>
+        <h1 id="wlTitle">معًا نحو حياة <span>أكثر صحة</span> وسعادة</h1>
+        <p class="wl-sub">منصّة تعليمية تفاعلية لأبطال السكر الصغار</p>
+
+        <div class="wl-stats">
+          <div class="wl-stat"><b id="wlPoints">0</b><small>⭐ نقاطك</small></div>
+          <div class="wl-stat"><b id="wlLevel">1</b><small>🏆 المستوى</small></div>
+          <div class="wl-stat"><b id="wlStories">0</b><small>📖 قصص مكتملة</small></div>
+        </div>
+
+        <a class="wl-cta" href="تحديات.html">ابدأ مهمة اليوم 🎯</a>
+      </div>
+
+      <div class="wl-art" aria-hidden="true">
+        <div class="wl-blob"></div>
+        <img class="wl-kid wl-girl" src="girl.png" alt="">
+        <img class="wl-kid wl-boy" src="boy.png" alt="">
+        <span class="wl-badge wl-b1">💧 اشرب ماء</span>
+        <span class="wl-badge wl-b2">🍎 كل صحي</span>
+        <span class="wl-badge wl-b3">🏃 تحرّك</span>
+      </div>
+    </section>
+
+    <section class="wl-cards" aria-label="أقسام سريعة">
+      <a class="wl-card c-blue" href="تحديات.html"><i>🏆</i><b>تحديات</b><small>أكمل مهامك واجمع النقاط</small></a>
+      <a class="wl-card c-purple" href="القصص.html"><i>📖</i><b>قصص</b><small>قصص ملهمة لرحلة صحية أفضل</small></a>
+      <a class="wl-card c-green" href="التصنيفات.html"><i>🥗</i><b>تصنيفات</b><small>دليل الأطعمة حسب السكر</small></a>
+      <a class="wl-card c-pink" href="calc.html"><i>🧮</i><b>حاسبة</b><small>احسب كربوهيدرات وجبتك</small></a>
+    </section>
+
+    <button class="wl-tip" id="wlTip" type="button" title="اضغط لنصيحة أخرى">
+      <span class="wl-tip-ic">💡</span>
+      <span><b>نصيحة اليوم:</b> <span id="wlTipText">حاول اختيار المزيد من الأطعمة قليلة السكر لتحافظ على صحتك وقوتك!</span></span>
+    </button>
+
+    <section class="mom-msgs" id="momMsgs" aria-live="polite" hidden>
+      <h3>💌 رسائل من ماما</h3>
+      <div id="momMsgsList"></div>
+    </section>
+  </main>
+
+  <script>
+    // قسم الترحيب: يقرأ تقدّم الطفل المحفوظ من صفحتي التحديات والقصص
+    (function(){
+      function get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+      var points = Number(get('sugarPoints')) || 0;
+      var done = {}; try { done = JSON.parse(get('done') || '{}') || {}; } catch(e){}
+      var gender = get('sugarGender');
+      var level = Math.floor(points / 100) + 1;
+      var stories = Object.keys(done).length;
+
+      if (gender === 'girl') document.getElementById('wlGreet').textContent = 'أهلاً بكِ يا بطلة 👋';
+      if (gender) document.querySelector('.wl-art').classList.add('only-' + gender);
+
+      function count(id, to){
+        var el = document.getElementById(id), t0 = performance.now();
+        (function step(t){
+          var p = Math.min((t - t0) / 1100, 1);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+      setTimeout(function(){ count('wlPoints', points); count('wlLevel', level); count('wlStories', stories); }, 500);
+
+      // نفس نصائح صفحة التصنيفات، تتبدّل تلقائيًا أو بالضغط
+      var tips = [
+        'حاول اختيار المزيد من الأطعمة قليلة السكر لتحافظ على صحتك وقوتك!',
+        'اشرب الماء بدل المشروبات الغازية، جسمك سيشكرك!',
+        'تناول وجبتك في مواعيدها ولا تتخطَّ الإفطار.',
+        'الحركة واللعب يساعدان على توازن السكر في الدم.'
+      ];
+      var i = 0, tipText = document.getElementById('wlTipText'), timer;
+      function nextTip(){
+        i = (i + 1) % tips.length;
+        tipText.classList.remove('swap'); void tipText.offsetWidth;
+        tipText.textContent = tips[i]; tipText.classList.add('swap');
+      }
+      function auto(){ clearInterval(timer); timer = setInterval(nextTip, 7000); }
+      document.getElementById('wlTip').addEventListener('click', function(){ nextTip(); auto(); });
+      auto();
+    })();
+  </script>
+
+
+  <script>
+    // رسائل التشجيع التي أرسلتها الأم من صفحتها
+    (function(){
+      fetch('progress.php?action=messages', {credentials:'same-origin'})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          if(!d || !d.success || !d.messages || !d.messages.length) return;
+          var list = document.getElementById('momMsgsList');
+          d.messages.forEach(function(m){
+            var box = document.createElement('div'); box.className = 'mom-msg';
+            box.textContent = m.message;
+            var when = document.createElement('small');
+            var t = new Date(String(m.sent_at).replace(' ', 'T'));
+            when.textContent = isNaN(t) ? '' : t.toLocaleDateString('ar-SA', {day:'numeric', month:'long'});
+            box.appendChild(when);
+            list.appendChild(box);
+          });
+          document.getElementById('momMsgs').hidden = false;
+        })
+        .catch(function(){});
+    })();
+  </script>
+
+  <script>
+    // عدّل أسماء الملفات هنا حسب ملفاتك (كلها في نفس المجلد)
+    const pages = {
+      home:    "interface11.html",
+      mom:     "motharpage.html",
+      calc:    "calc.html",
+      stories: "القصص.html",
+      cats:    "التصنيفات.html",
+      tasks:   "تحديات.html",
+      about:   "info.html",
+      faq:     "faq.html"
+    };
+
+    // اسم الصفحة الحالية
+    const current = decodeURIComponent(location.pathname.split("/").pop()) || "interface.html";
+
+    document.querySelectorAll(".tab").forEach(function (tab) {
+      const target = pages[tab.dataset.t];
+
+      // تلوين التبويب الخاص بالصفحة الحالية تلقائياً
+      if (target === current) tab.setAttribute("aria-selected", "true");
+
+      // فتح الصفحة عند الضغط
+      tab.addEventListener("click", function () {
+        if (window.SH && SH.go) SH.go(target); else window.location.href = target;
+      });
+    });
+  </script>
+  <!-- قسم تواصل معنا (شريط شفاف أسفل الصفحة) -->
+<div class="contact-footer-section">
+  <p>هل لديك أي استفسار أو اقتراح؟ يسعدنا تواصلكم معنا عبر: 
+    <a href="mailto:suger.hero2027@gmail.com" class="contact-link">suger.hero2027@gmail.com</a> 
+    أو الاتصال على 
+    <a href="tel:0555465368" class="contact-link">0555465368</a>
+  </p>
+</div>
+</div>
+<!-- طبقة التفاعل والحركات -->
+<script src="sugar-ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل الأطعمة حسب السكر</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb;
+  --ink:#27324a;
+  --ink-soft:#7c8aa3;
+  --line-soft:#e6ebf3;
+  --orange-light:#fdf0dc;
+  --blue:#4a90e2;
+  --shadow-lg:0 14px 30px rgba(39,50,74,.12);
+  --shadow-sm:0 4px 12px rgba(39,50,74,.08);
+
+  --high-bg:#fdeef3; --high-ink:#c2185b; --high-sub:#a2577f; --high-ac:#ec5b8c;
+  --mid-bg:#fff6df;  --mid-ink:#b9770e;  --mid-sub:#9a7a3f; --mid-ac:#f3b53d;
+  --low-bg:#e9f8ee;  --low-ink:#2e7d4a;  --low-sub:#4f8566; --low-ac:#5fbf7a;
+  --tip-bg:#eaf2fe;  --tip-ink:#1d57a8;  --tip-ac:#4a90e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);
+  background:#e9f1fb;
+  min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:url("data:image/jpeg;base64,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") center/cover no-repeat fixed;
+}
+
+.page{max-width:820px;margin:0 auto;padding:118px 16px 60px}
+
+.home{
+  position:fixed;top:24px;left:24px;z-index:5;width:92px;height:92px;border-radius:50%;
+  background:#fff;border:0;display:grid;place-content:center;justify-items:center;gap:2px;
+  color:var(--blue);font:700 14px 'Tajawal';cursor:pointer;box-shadow:0 8px 24px #5b8fd433;text-decoration:none;
+}
+.home svg{width:34px;height:34px}
+
+.back{
+  position:fixed;top:24px;right:24px;z-index:5;width:52px;height:52px;border-radius:50%;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border:0;display:grid;place-content:center;color:var(--ink);font-size:20px;
+  cursor:pointer;box-shadow:var(--shadow-sm);text-decoration:none;
+}
+
+h1.page-title{
+  font-family:'Baloo Bhaijaan 2',sans-serif;font-size:1.7rem;font-weight:800;
+  color:var(--ink);text-align:center;margin-bottom:28px;
+}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.page{padding-top:100px}}
+
+.card{
+  background:rgba(255,255,255,.82);backdrop-filter:blur(8px);
+  border-radius:26px;padding:20px 20px 18px;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.6);
+}
+.card header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.card .badge{
+  width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:28px;flex-shrink:0;
+}
+.card .titles{flex:1}
+.card h2{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:1.25rem;font-weight:700}
+.card p{font-size:0.82rem;color:var(--ink-soft);margin-top:2px}
+.go{
+  width:38px;height:38px;border-radius:50%;border:none;color:#fff;font-size:18px;
+  display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .15s;
+}
+.go:hover{transform:scale(1.08)}
+.go.spin{animation:spin .4s ease}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(-180deg)}}
+.go:focus-visible,.home:focus-visible,.back:focus-visible,.item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.high .badge{background:var(--high-bg);color:var(--high-ink)}
+.high h2{color:var(--high-ink)} .high .go{background:var(--high-ac)}
+.mid .badge{background:var(--mid-bg);color:var(--mid-ink)}
+.mid h2{color:var(--mid-ink)} .mid .go{background:var(--mid-ac)}
+.low .badge{background:var(--low-bg);color:var(--low-ink)}
+.low h2{color:var(--low-ink)} .low .go{background:var(--low-ac)}
+.tip .badge{background:var(--tip-bg);color:var(--tip-ink)}
+.tip h2{color:var(--tip-ink)} .tip .go{background:var(--tip-ac)}
+
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transition:opacity .22s ease,transform .22s ease}
+.items.hide{opacity:0;transform:scale(.95)}
+@media(max-width:420px){.items{grid-template-columns:repeat(2,1fr)}}
+.item{
+  background:rgba(255,255,255,.65);border-radius:16px;padding:10px 2px 8px;text-align:center;
+  font-weight:700;font-size:12.5px;line-height:1.3;border:1px solid rgba(255,255,255,.7);
+  font-family:inherit;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s;
+}
+.item:hover{background:#fff}
+.item span{display:block;font-size:30px;line-height:1.2;margin-bottom:4px}
+
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--line-soft);transition:background .2s,transform .2s}
+.dot.on{transform:scale(1.3)}
+.high .dot.on{background:var(--high-ink)}
+.mid .dot.on{background:var(--mid-ink)}
+.low .dot.on{background:var(--low-ink)}
+
+.tip .msg{font-size:0.95rem;font-weight:500;line-height:1.85;color:#3c4c66;padding:2px 2px}
+
+/* صندوق ملاحظة بأسلوب .note المرسل */
+.note{
+  display:flex; gap:10px; align-items:flex-start;
+  background:var(--orange-light); border-radius:14px;
+  padding:14px 16px; font-size:0.82rem; line-height:1.6; color:#8A5700;
+  border:1px solid rgba(217,123,6,0.15); text-align:right;
+  margin-top:24px;
+}
+.note .ic{flex-shrink:0; font-size:1.05rem}
+
+/* توست بأسلوب .toast المرسل */
+.toast{
+  position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(16px);
+  background:var(--ink); color:#fff; padding:13px 26px; border-radius:999px;
+  font-size:0.9rem; font-weight:500; opacity:0; pointer-events:none;
+  transition:opacity .25s, transform .25s; z-index:3; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; gap:8px;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media(prefers-color-scheme:dark){
+  body{background:#161c2b;color:#eaf1ff}
+  .card{background:#1f2738;border-color:#2b3450}
+  .item{background:#262f45;border-color:#333d5c;color:#eaf1ff}
+  .item:hover{background:#2b3450}
+  .home,.back{background:#1f2738}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.page{position:relative;z-index:1}
+.floaters{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaters span{position:absolute;bottom:-50px;opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+.mascot{display:inline-block;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) rotate(-8deg)}}
+h1.page-title{background:linear-gradient(90deg,#ec5b8c,#f3b53d,#4a90e2);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+h1.page-title .mascot{-webkit-text-fill-color:initial}
+.card{animation:pop .55s backwards;transition:transform .2s}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.92)}}
+.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.card:hover .badge{animation:wiggle .5s}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.item{transition:transform .15s,background .15s}
+.item:hover{transform:translateY(-3px) scale(1.06)}
+
+/* اللعبة */
+.game{margin-top:24px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:28px;padding:22px 18px;box-shadow:var(--shadow-lg);border:3px dashed #ffc65c;text-align:center;position:relative;overflow:hidden}
+.game h2{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:1.4rem;color:#e08a00}
+.game .sub{font-size:.9rem;color:var(--ink-soft);margin-top:2px}
+.hud{display:flex;justify-content:space-between;font-weight:700;margin:12px 4px 0}
+.stage{font-size:88px;line-height:1.15;margin:6px 0 0;animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(.6)}}
+.fname{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:12px}
+.baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.basket{border:0;border-radius:22px;padding:14px 4px;font:700 14px 'Tajawal';cursor:pointer;color:#fff;box-shadow:var(--shadow-sm);transition:transform .15s}
+.basket:active{transform:scale(.92)}
+.basket .em{display:block;font-size:32px;margin-bottom:2px}
+.b-low{background:var(--low-ac)}.b-mid{background:var(--mid-ac)}.b-high{background:var(--high-ac)}
+.gmsg{min-height:30px;margin-top:12px;font-weight:800;font-size:1.05rem}
+.play{background:linear-gradient(135deg,#ffb347,#ff7eb3);color:#fff;border:0;border-radius:999px;padding:12px 34px;font:800 18px 'Baloo Bhaijaan 2',sans-serif;cursor:pointer;box-shadow:0 8px 20px #ff7eb355;margin-top:14px;transition:transform .15s}
+.play:hover{transform:scale(1.07)}
+.big{font-size:56px;margin:8px 0}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.burst{position:absolute;left:50%;top:40%;font-size:24px;pointer-events:none;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+
+/* ===== نسخة أحلى ===== */
+h1.page-title,.card h2,.game h2,.fname,.play,.hero .bubble{font-family:'Lalezar','Baloo Bhaijaan 2',sans-serif;font-weight:400}
+h1.page-title{background:none;-webkit-background-clip:initial;background-clip:initial;color:#2a1160;font-size:2.3rem;margin-bottom:10px;
+  text-shadow:3px 3px 0 #fff,-3px 3px 0 #fff,3px -3px 0 #fff,-3px -3px 0 #fff,0 6px 0 #ffd0e2,0 10px 18px #ff6fa555}
+.hero{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:6px 0 26px}
+.hero-char{font-size:68px;line-height:1;animation:bounce 1.8s ease-in-out infinite;filter:drop-shadow(0 6px 6px #0002)}
+.hero-char:last-child{animation-delay:.5s}
+.hero .bubble{position:relative;background:#fff;border:4px solid #ffd0e2;border-radius:26px;padding:12px 20px;font-size:1.1rem;color:#6a4c93;max-width:360px;text-align:center;box-shadow:0 8px 18px #ff6fa533;transition:transform .2s}
+.hero .bubble.pop{transform:scale(1.08)}
+.card{border:5px solid #fff;border-radius:34px;box-shadow:0 10px 0 rgba(0,0,0,.06),0 18px 30px rgba(80,100,160,.2)}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.card.mid{background:linear-gradient(160deg,#fffbe6,#ffe9a3)}
+.card.high{background:linear-gradient(160deg,#fff0f6,#ffc9de)}
+.card.low{background:linear-gradient(160deg,#f0fff4,#bff0cc)}
+.card.tip{background:linear-gradient(160deg,#f0f6ff,#c4dcff)}
+.card h2{font-size:1.5rem}
+.card .badge{background:#fff;border-radius:50%;width:66px;height:66px;font-size:36px;animation:bounce 2.4s ease-in-out infinite}
+.mid .badge{box-shadow:0 0 0 5px var(--mid-ac),0 6px 12px #0002}
+.high .badge{box-shadow:0 0 0 5px var(--high-ac),0 6px 12px #0002}
+.low .badge{box-shadow:0 0 0 5px var(--low-ac),0 6px 12px #0002}
+.tip .badge{box-shadow:0 0 0 5px var(--tip-ac),0 6px 12px #0002}
+.go{width:44px;height:44px;font-size:20px;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.item{background:linear-gradient(#fff,#f6f9ff);border:3px solid #fff;border-radius:24px;box-shadow:0 5px 0 rgba(0,0,0,.08);font-size:13px}
+.item span{font-size:38px}
+.item:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.dot{width:11px;height:11px;background:#fff;box-shadow:0 0 0 2px #0001}
+.dot.on{transform:scale(1.4)}
+.tip .msg{font-size:1.1rem;background:#fff;border-radius:20px;padding:14px;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.game{border:5px solid #fff;border-radius:38px;background:linear-gradient(160deg,#fff7e0,#ffe0ef 60%,#e3ecff);box-shadow:0 10px 0 rgba(0,0,0,.06),0 18px 30px rgba(255,111,165,.25)}
+.game h2{font-size:2rem;color:#ff7a3d;text-shadow:2px 2px 0 #fff}
+.stage{width:150px;height:150px;margin:10px auto 0;border-radius:50%;display:grid;place-items:center;font-size:84px;background:radial-gradient(circle,#fff 55%,#ffffff00 72%);box-shadow:0 0 0 6px #fff8,0 0 30px #ffd27a}
+.hud span{background:#fff;border-radius:99px;padding:4px 16px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.basket{border:4px solid #fff;border-radius:26px;padding:16px 4px;font-size:15px;box-shadow:0 7px 0 rgba(0,0,0,.18)}
+.basket:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.basket .em{font-size:38px}
+.play{font-size:1.4rem;padding:14px 40px;border:4px solid #fff;box-shadow:0 7px 0 #e0558f,0 14px 22px #ff6fa555}
+.play:active{transform:translateY(4px)}
+.note{border-radius:22px;border:3px dashed #ffc65c;background:#fff6e0}
+.spark{position:fixed;pointer-events:none;z-index:50;font-size:20px;animation:sp .7s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(140deg);opacity:0}}
+@media(max-width:720px){h1.page-title{font-size:1.7rem}.hero-char{font-size:50px}.card:nth-child(n){transform:none}}
+
+/* ===== تصنيفات بأشكال جديدة تحت بعض ===== */
+.page{max-width:720px}
+.grid{grid-template-columns:1fr;gap:34px}
+.card.low{order:1}.card.mid{order:2}.card.high{order:3}.card.tip{order:4}
+.card{position:relative;padding:24px 22px 28px;overflow:visible}
+.card:nth-child(n){transform:rotate(0)}
+.card:nth-child(n):hover{transform:translateY(-4px) scale(1.01)}
+.card.low{border-radius:90px 34px 90px 34px}
+.card.mid{border-radius:34px 90px 34px 90px}
+.card.high{border-radius:90px 34px 90px 34px}
+.card.tip{border-radius:60px}
+.card::before{position:absolute;left:18px;bottom:-22px;font-size:46px;letter-spacing:2px;filter:drop-shadow(0 4px 4px #0002);animation:bounce 3s ease-in-out infinite;pointer-events:none}
+.card.low::before{content:'🥦🥕🍎'}
+.card.mid::before{content:'🍞🍌🥣'}
+.card.high::before{content:'🍩🍰🍭'}
+.card.tip::before{content:'✨💡✨'}
+.card header{padding:0 6px}
+.items{gap:14px;padding:0 4px}
+.item{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;font-size:13px;border:4px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.1),inset 0 -8px 14px rgba(120,150,220,.12)}
+.item span{font-size:44px;margin-bottom:2px}
+@media(max-width:540px){.items{grid-template-columns:repeat(2,1fr)}.card.low,.card.high{border-radius:60px 26px 60px 26px}.card.mid{border-radius:26px 60px 26px 60px}}
+
+.sec{margin-top:40px;text-align:center}
+.sec h2{font-family:'Lalezar',sans-serif;font-weight:400;font-size:1.8rem;color:#4a90e2;text-shadow:2px 2px 0 #fff}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.fact{background:#fff;border-radius:40px;padding:18px 14px;font-weight:700;font-size:.95rem;line-height:1.6;box-shadow:0 7px 0 rgba(0,0,0,.08);border:4px solid #fff}
+.fact b{display:block;font-size:42px;animation:bounce 2.6s ease-in-out infinite}
+.fact:nth-child(1){background:#fff3d6}.fact:nth-child(2){background:#e6f9ec}.fact:nth-child(3){background:#ffe8f1}.fact:nth-child(4){background:#e8f0ff}
+.fact:nth-child(even){border-radius:40px 14px 40px 14px}
+.fact:nth-child(odd){border-radius:14px 40px 14px 40px}
+.game{margin-top:40px}
+@media(max-width:420px){.facts{grid-template-columns:1fr}}
+
+/* ===== ترتيب وتوحيد ===== */
+.page{max-width:760px}
+.sec-h{font-family:'Lalezar',sans-serif;font-weight:400;font-size:1.7rem;color:#4a90e2;text-shadow:2px 2px 0 #fff;text-align:center;margin:0 0 18px}
+.grid{gap:22px}
+.card.low,.card.mid,.card.high,.card.tip{border-radius:30px}
+.card.low::before,.card.mid::before,.card.high::before,.card.tip::before{content:none}
+.card{padding:20px 20px 22px}
+.card:nth-child(n):hover{transform:translateY(-3px)}
+.items{gap:12px;padding:0}
+.item{aspect-ratio:auto;border-radius:22px;padding:12px 4px 10px;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.item span{font-size:40px}
+.sec{margin-top:40px}
+.sec .sec-h{margin-bottom:18px}
+.facts{grid-template-columns:repeat(4,1fr);gap:14px;margin-top:0}
+.fact,.fact:nth-child(odd),.fact:nth-child(even){border-radius:24px;padding:16px 10px;font-size:.88rem}
+.fact b{font-size:38px}
+.game{margin-top:40px;border-radius:30px}
+.note{border-radius:20px}
+.floaters span{opacity:.3}
+@media(max-width:600px){.facts{grid-template-columns:1fr 1fr}.items{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== وضوح الخط ===== */
+:root{--ink:#1f2a44;--ink-soft:#44546f}
+body{color:#1f2a44}
+.card p,.game .sub,.sub{color:#44546f !important;font-weight:500}
+.card.low h2{color:#1b6137}.card.mid h2{color:#7a4f00}.card.high h2{color:#a3124f}.card.tip h2{color:#174a90}
+.sec-h{color:#1d57a8;text-shadow:none}
+.game h2{color:#b94a0b;text-shadow:none}
+.hero .bubble{color:#3d2b66}
+.item,.fact{color:#1f2a44}
+.tip .msg{color:#1f2a44}
+.note{color:#6b4300}
+.gmsg{font-size:1.1rem}
+.hud span{color:#1f2a44}
+.home{
+  position:fixed;top:24px;left:24px;z-index:5;width:92px;height:92px;border-radius:50%;
+  background:#fff;border:0;display:grid;place-content:center;justify-items:center;gap:2px;
+  color:var(--blue);font:700 14px 'Tajawal';cursor:pointer;box-shadow:0 8px 24px #5b8fd433;text-decoration:none;
+}
+.home svg{width:34px;height:34px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+  <script src="demo.js"></script>
+</head>
+<body>
+  <a class="home" href="interface11.html" aria-label="الرئيسية">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  الرئيسية
+</a>
+
+<div class="page">
+  <h1 class="page-title"><span class="mascot"></span> الأطعمة حسب مستوى السكر <span class="mascot" style="animation-delay:.4s"></span></h1>
+  <div class="hero"><div class="hero-char"></div><div class="bubble" id="bubble">أهلاً يا بطل! جاهز نتعلم؟ 🌟</div><div class="hero-char"></div></div>
+
+  <main class="grid">
+
+    <section class="card mid">
+      <header>
+        <div class="badge"></div>
+        <div class="titles"><h2>متوسطة السكر</h2><p>يمكن تناولها باعتدال</p></div>
+        <button class="go" data-cat="mid" aria-label="المزيد">❮</button>
+      </header>
+      <div class="items" id="items-mid"></div>
+      <div class="dots" id="dots-mid"></div>
+    </section>
+
+    <section class="card high">
+      <header>
+        <div class="badge"></div>
+        <div class="titles"><h2>مرتفعة السكر</h2><p>تناولها أحياناً وبكمية قليلة</p></div>
+        <button class="go" data-cat="high" aria-label="المزيد">❮</button>
+      </header>
+      <div class="items" id="items-high"></div>
+      <div class="dots" id="dots-high"></div>
+    </section>
+
+    <section class="card tip">
+      <header>
+        <div class="badge">💡</div>
+        <div class="titles"><h2>نصيحة اليوم</h2></div>
+        <button class="go" id="newTip" aria-label="نصيحة أخرى">❮</button>
+      </header>
+      <p class="msg" id="tipText">حاول اختيار المزيد من الأطعمة قليلة السكر لتحافظ على صحتك وقوتك!</p>
+    </section>
+
+    <section class="card low">
+      <header>
+        <div class="badge"></div>
+        <div class="titles"><h2>قليلة السكر</h2><p>تناولها أكثر كل يوم</p></div>
+        <button class="go" data-cat="low" aria-label="المزيد">❮</button>
+      </header>
+      <div class="items" id="items-low"></div>
+      <div class="dots" id="dots-low"></div>
+    </section>
+
+  </main>
+
+  <section class="sec">
+    <h2 class="sec-h"> هل تعلم؟</h2>
+    <div class="facts">
+      <div class="fact"><b>🥕</b>الجزر والخضار الملوّنة تعطيك طاقة وفيتامينات</div>
+      <div class="fact"><b>🏃</b>اللعب والحركة يساعدان جسمك على التوازن</div>
+      <div class="fact"><b>😴</b>النوم الكافي يجعلك نشيطاً وسعيداً</div>
+      <div class="fact"><b>🧼</b>اغسل يديك قبل الأكل وبعده دائماً</div>
+    </div>
+  </section>
+
+  <section class="game" id="game">
+    <h2>🎮 لعبة البطل الصغير</h2>
+    <p class="sub">ساعد البطل واختر السلة الصحيحة لكل طعام!</p>
+    <div id="gameBody"></div>
+  </section>
+
+  <div class="note"><span class="ic">💡</span><span>استشر الطبيب أو أخصائي التغذية دائماً لتحديد الكميات المناسبة لحالتك، فهذا الدليل للتوعية العامة فقط.</span></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  const pagesData = {
+    mid: [
+      [ {e:'🍞',n:'خبز أبيض',d:'الخبز الأبيض: تناوله بكمية معتدلة'},
+        {e:'🍌',n:'موز',d:'الموز: نصف حبة تكفي غالباً'},
+        {e:'🍓',n:'زبادي بالفواكه',d:'اختر الزبادي قليل السكر'},
+        {e:'🥣',n:'حبوب الإفطار',d:'حبوب الإفطار: اقرأ الملصق الغذائي'} ],
+      [ {e:'🍚',n:'أرز أبيض',d:'الأرز الأبيض: حصة معتدلة مع الخضار'},
+        {e:'🥔',n:'بطاطا مسلوقة',d:'البطاطا المسلوقة أفضل من المقلية'},
+        {e:'🍯',n:'عسل',d:'العسل: ملعقة صغيرة فقط'},
+        {e:'🍂',n:'تمر',d:'التمر: حبة أو حبتين لا أكثر'} ],
+      [ {e:'🧃',n:'عصير طبيعي',d:'عصير طبيعي بدون سكر مضاف'},
+        {e:'🥣',n:'شوفان',d:'الشوفان: فطور متوازن وصحي'},
+        {e:'🍪',n:'بسكويت شوفان',d:'بسكويت الشوفان أفضل من المحلى'},
+        {e:'🥛',n:'حليب',d:'حليب بدون نكهات أو سكر مضاف'} ]
+    ],
+    high: [
+      [ {e:'🍬',n:'حلوى',d:'الحلوى: نادراً وبكمية صغيرة'},
+        {e:'🍰',n:'كيك',d:'الكيك: قطعة صغيرة في المناسبات'},
+        {e:'🥤',n:'مشروبات غازية',d:'المشروبات الغازية: الأفضل الماء'},
+        {e:'🍩',n:'دونات',d:'الدونات: للمناسبات فقط'} ],
+      [ {e:'🍫',n:'شوكولاتة',d:'الشوكولاتة: مربع صغير وليس لوحاً كاملاً'},
+        {e:'🍦',n:'آيس كريم',d:'الآيس كريم: كرة واحدة صغيرة'},
+        {e:'🧃',n:'عصير معلّب',d:'العصائر المعلّبة فيها سكر مرتفع'},
+        {e:'🥞',n:'فطائر بالعسل',d:'الفطائر المحلاة: مناسبات فقط'} ],
+      [ {e:'🧁',n:'كب كيك',d:'كب كيك: حلوى مرتفعة السكر'},
+        {e:'🍭',n:'مصاصة',d:'المصاصات مليئة بالسكر المباشر'},
+        {e:'⚡',n:'مشروب طاقة',d:'مشروبات الطاقة غير مناسبة للأطفال'},
+        {e:'🥐',n:'كرواسون محلى',d:'الكرواسون المحلى: كمية قليلة'} ]
+    ],
+    low: [
+      [ {e:'🥒',n:'خيار',d:'الخيار: تناوله متى شئت'},
+        {e:'🧀',n:'جبن',d:'الجبن: مصدر جيد للبروتين'},
+        {e:'🥜',n:'مكسرات',d:'المكسرات: حفنة صغيرة'},
+        {e:'🍎',n:'تفاح',d:'التفاح: خيار ممتاز مع القشر'} ],
+      [ {e:'🍅',n:'طماطم',d:'الطماطم: غنية بالفيتامينات'},
+        {e:'🥕',n:'جزر',d:'الجزر: وجبة خفيفة مقرمشة وصحية'},
+        {e:'🥦',n:'بروكلي',d:'البروكلي: خضار قليل السكر'},
+        {e:'🥚',n:'بيض مسلوق',d:'البيض المسلوق: بروتين ممتاز'} ],
+      [ {e:'🥣',n:'زبادي سادة',d:'الزبادي السادة بدون سكر مضاف'},
+        {e:'🐟',n:'سمك مشوي',d:'السمك المشوي: وجبة متوازنة'},
+        {e:'🥗',n:'سلطة خضراء',d:'السلطة الخضراء: تناولها بحرية'},
+        {e:'🌰',n:'لوز',d:'اللوز: حفنة صغيرة بين الوجبات'} ]
+    ]
+  };
+
+  const state = { mid:0, high:0, low:0 };
+
+  function renderItems(cat){
+    const wrap = document.getElementById('items-' + cat);
+    const page = pagesData[cat][state[cat]];
+    wrap.innerHTML = page.map(f =>
+      `<button class="item" data-n="${f.d}"><span>${f.e}</span>${f.n}</button>`
+    ).join('');
+    wrap.querySelectorAll('.item').forEach(b =>
+      b.addEventListener('click', () => showToast(b.dataset.n))
+    );
+  }
+
+  function renderDots(cat){
+    const wrap = document.getElementById('dots-' + cat);
+    wrap.innerHTML = pagesData[cat].map((_, idx) =>
+      `<span class="dot${idx === state[cat] ? ' on' : ''}"></span>`
+    ).join('');
+  }
+
+  function renderCat(cat){ renderItems(cat); renderDots(cat); }
+  ['mid','high','low'].forEach(renderCat);
+
+  document.querySelectorAll('.go[data-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+      const itemsEl = document.getElementById('items-' + cat);
+      btn.classList.add('spin');
+      itemsEl.classList.add('hide');
+      setTimeout(() => {
+        state[cat] = (state[cat] + 1) % pagesData[cat].length;
+        renderCat(cat);
+        itemsEl.classList.remove('hide');
+      }, 200);
+      setTimeout(() => btn.classList.remove('spin'), 400);
+    });
+  });
+
+  const tips = [
+    'حاول اختيار المزيد من الأطعمة قليلة السكر لتحافظ على صحتك وقوتك!',
+    'اشرب الماء بدل المشروبات الغازية، جسمك سيشكرك!',
+    'تناول وجبتك في مواعيدها ولا تتخطَّ الإفطار.',
+    'الحركة واللعب يساعدان على توازن السكر في الدم.'
+  ];
+  let i = 0;
+  document.getElementById('newTip').addEventListener('click', () => {
+    i = (i + 1) % tips.length;
+    document.getElementById('tipText').textContent = tips[i];
+  });
+
+  /* خلفية متحركة */
+  (function(){
+    const box = document.createElement('div'); box.className = 'floaters';
+    const em = ['⭐','💧','🍎','💙','✨','🥕','🍓'];
+    for(let k=0;k<12;k++){
+      const s = document.createElement('span');
+      s.textContent = em[k % em.length];
+      s.style.left = (Math.random()*96) + '%';
+      s.style.fontSize = (18 + Math.random()*20) + 'px';
+      s.style.animationDuration = (14 + Math.random()*14) + 's';
+      s.style.animationDelay = (-Math.random()*20) + 's';
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+  })();
+
+  /* اللعبة */
+  (function(){
+    const labels = {low:'قليلة السكر', mid:'متوسطة السكر', high:'مرتفعة السكر'};
+    const icons  = {low:'🥒', mid:'🍌', high:'🍩'};
+    const pool = [];
+    Object.keys(pagesData).forEach(k => pagesData[k].forEach(p => p.forEach(f => pool.push({e:f.e, n:f.n, k}))));
+    const TOTAL = 8;
+    const body = document.getElementById('gameBody');
+    const game = document.getElementById('game');
+    let list, round, score, cur, locked;
+
+    function shuffle(a){ return a.map(v => [Math.random(), v]).sort((x,y) => x[0]-y[0]).map(x => x[1]); }
+
+    function intro(){
+      body.innerHTML = '<div class="big"></div><p class="sub">ستظهر لك ' + TOTAL + ' أطعمة، اختر هل هي قليلة أو متوسطة أو مرتفعة السكر.</p><button class="play" id="startBtn">ابدأ اللعب 🚀</button>';
+      document.getElementById('startBtn').onclick = start;
+    }
+
+    function start(){ list = shuffle(pool).slice(0, TOTAL); round = 0; score = 0; next(); }
+
+    function next(){
+      if(round >= TOTAL) return finish();
+      cur = list[round]; locked = false;
+      body.innerHTML =
+        '<div class="hud"><span>⭐ ' + score + '</span><span>' + (round+1) + ' / ' + TOTAL + '</span></div>' +
+        '<div class="stage">' + cur.e + '</div><div class="fname">' + cur.n + '</div>' +
+        '<div class="baskets">' + ['low','mid','high'].map(k =>
+          '<button class="basket b-' + k + '" data-k="' + k + '"><span class="em">' + icons[k] + '</span>' + labels[k] + '</button>').join('') +
+        '</div><div class="gmsg" id="gmsg"></div>';
+      body.querySelectorAll('.basket').forEach(b => b.onclick = () => answer(b));
+    }
+
+    function burst(){
+      ['⭐','✨','💖','🎉','🌟'].forEach((c, idx) => {
+        for(let j=0;j<3;j++){
+          const s = document.createElement('span'); s.className = 'burst'; s.textContent = c;
+          s.style.setProperty('--dx', (Math.random()*260-130) + 'px');
+          s.style.setProperty('--dy', (Math.random()*-180-20) + 'px');
+          game.appendChild(s); setTimeout(() => s.remove(), 950);
+        }
+      });
+    }
+
+    function answer(btn){
+      if(locked) return; locked = true;
+      const msg = document.getElementById('gmsg');
+      if(btn.dataset.k === cur.k){
+        score++; burst();
+        msg.style.color = 'var(--low-ink)'; msg.textContent = 'أحسنت يا بطل! 🎉';
+      } else {
+        btn.classList.add('shake');
+        msg.style.color = 'var(--high-ink)'; msg.textContent = 'قريب! هذا الطعام ' + labels[cur.k] + ' 💪';
+      }
+      round++; setTimeout(next, 1300);
+    }
+
+    function finish(){
+      const stars = score >= 7 ? 3 : score >= 5 ? 2 : 1;
+      const txt = stars === 3 ? 'بطل خارق!' : stars === 2 ? 'ممتاز، كمّل!' : 'محاولة حلوة، جرّب مرة ثانية!';
+      body.innerHTML = '<div class="big">' + '⭐'.repeat(stars) + '</div><h2>' + txt + '</h2><p class="sub">نتيجتك ' + score + ' من ' + TOTAL + '</p><button class="play" id="againBtn">العب مرة ثانية 🔁</button>';
+      document.getElementById('againBtn').onclick = start;
+      if(stars === 3) burst();
+    }
+
+    intro();
+  })();
+
+  /* كلام الأبطال */
+  (function(){
+    const lines = ['أهلاً يا بطل! جاهز نتعلم؟ 🌟','اشرب ماء كثير، الماء صديقك! 💧','الخضار تعطيك قوة خارقة! 🥦','جرّب اللعبة تحت واكسب نجوم! ⭐','أنت قوي وشجاع، وأنا فخور فيك! 💙'];
+    let n = 0; const b = document.getElementById('bubble');
+    setInterval(() => { n = (n+1) % lines.length; b.classList.add('pop');
+      setTimeout(() => { b.textContent = lines[n]; b.classList.remove('pop'); }, 180); }, 4200);
+    b.onclick = () => { n = (n+1) % lines.length; b.textContent = lines[n]; };
+  })();
+
+  /* لمعة عند اللمس */
+  document.addEventListener('pointerdown', e => {
+    ['✨','⭐','💖'].forEach(c => {
+      const s = document.createElement('span'); s.className = 'spark'; s.textContent = c;
+      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+      s.style.setProperty('--dx', (Math.random()*80-40) + 'px');
+      s.style.setProperty('--dy', (Math.random()*-70-10) + 'px');
+      document.body.appendChild(s); setTimeout(() => s.remove(), 750);
+    });
+  });
+</script>
+<!-- طبقة التفاعل والحركات -->
+<script src="sugar-ui.js" defer></script>
+<!-- طبقة تحسينات التصميم والحركة -->
+  <link rel="stylesheet" href="sugar-ui.css">
+</body>
+</html>
